@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Convert Adblock4limbo's Surge module into a native Loon plugin."""
+# Temporary rebuild trigger after fixing the concurrent push race.
 from __future__ import annotations
 
 import argparse
