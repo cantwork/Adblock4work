@@ -1,27 +1,22 @@
 # Adblock4work
 
-A Loon-focused derivative of [Adblock4limbo](https://github.com/limbopro/Adblock4limbo).
+基于 [Adblock4limbo](https://github.com/limbopro/Adblock4limbo) 的 Loon 原生插件精简版。
 
-## What is changed
+- 上游使用 `https://limbopro.com/Adblock4limbo.plugin`，不是 Surge 的 `.sgmodule`。
+- 保留上游所有 Rewrite 和非搜索类 Script 规则，以及原有远程 JS 引用。
+- 仅移除百度、Bing、Google 的 5 条搜索过滤脚本和对应 MITM 主机名。
+- 其余视频、音频、漫画、小说、阅读等规则保持不变。
 
-- Keeps the upstream module's remote JavaScript references unchanged.
-- Removes only the five search-engine response rules for Baidu, Bing and Google.
-- Removes the corresponding search-engine hostnames from the module's MITM list.
-- Keeps video, audio, manga, novel, reading-site and other upstream rules intact.
-- Does not remove general advertising endpoints used by video players (for example, \`imasdk.googleapis.com\`).
+## Loon
 
-## Loon subscription
+订阅地址：
 
-\`\`\`text
-https://raw.githubusercontent.com/cantwork/Adblock4work/main/Adblock4work.sgmodule
-\`\`\`
+`https://raw.githubusercontent.com/cantwork/Adblock4work/main/Adblock4work.plugin`
 
-## Automatic updates
+## 自动同步
 
-GitHub Actions checks the upstream module every five minutes and commits a rebuilt module only when its content changes. You can also run the workflow manually from the Actions tab.
+GitHub Actions 每 5 分钟拉取上游原生插件；只有生成文件变化时才提交。也可在 Actions 页面手动运行。
 
-The build script intentionally filters by exact rule labels and exact MITM hostnames, not by line numbers, so upstream reordering does not break the filter.
+## Attribution
 
-## License and attribution
-
-This project is derived from Adblock4limbo. The upstream JavaScript references and upstream license/attribution links are retained. See the upstream [LICENSE](https://github.com/limbopro/Adblock4limbo/blob/main/LICENSE).
+本项目基于 Adblock4limbo 派生。请遵守上游项目的许可与署名要求。
