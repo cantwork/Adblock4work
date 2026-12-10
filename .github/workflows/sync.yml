@@ -1,4 +1,4 @@
-name: Sync Adblock4limbo
+name: Sync native Loon plugin
 
 on:
   workflow_dispatch:
@@ -9,39 +9,34 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-adblock4limbo
+  group: sync-adblock4limbo-plugin
   cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-
-      - name: Fetch upstream module
+      - name: Fetch upstream native Loon plugin
         run: |
           curl --fail --silent --show-error --location \
-            https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.sgmodule \
-            --output /tmp/Adblock4limbo.sgmodule
-
-      - name: Build filtered Loon module
-        run: |
-          python scripts/build.py /tmp/Adblock4limbo.sgmodule Adblock4work.sgmodule
-
+            https://limbopro.com/Adblock4limbo.plugin \
+            --output /tmp/Adblock4limbo.plugin
+          test -s /tmp/Adblock4limbo.plugin
+          grep -q '^\[Script\]' /tmp/Adblock4limbo.plugin
+      - name: Build filtered native plugin
+        run: python scripts/build.py /tmp/Adblock4limbo.plugin Adblock4work.plugin
       - name: Commit changes
         run: |
-          if git diff --quiet -- Adblock4work.sgmodule; then
+          if git diff --quiet -- Adblock4work.plugin; then
             echo "No upstream changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Adblock4work.sgmodule
-          git commit -m "chore: sync upstream Adblock4limbo"
+          git add Adblock4work.plugin
+          git commit -m "chore: sync native Loon plugin"
           git push
