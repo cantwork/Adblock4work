@@ -17,7 +17,10 @@
 
 ## Actions
 
-目前提供手动运行，并临时启用对 `scripts/build.py` 的 push 触发，用于验证转换流程。同步频率暂不设置；验证通过后再按每天一次配置。
+- 每天自动同步一次，时间为北京时间 02:00（UTC 18:00）。
+- 也可以在 GitHub Actions 页面手动触发 `Build native Loon plugin`。
+- 每次运行从上游 GitHub 仓库获取最新的 `Adblock4limbo.sgmodule`，转换并校验 Loon 插件。
+- 仅当生成的 `Adblock4work.plugin` 内容发生变化时，才提交更新。
 
 转换脚本遇到未知 Script 格式会直接失败，避免静默丢失规则。
 
