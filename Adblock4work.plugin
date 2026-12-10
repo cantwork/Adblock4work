@@ -1,0 +1,2 @@
+#!name=Adblock4work
+#!desc=基于 Adblock4limbo 的 Loon 原生插件；保留其他所有过滤规则，仅停用百度、Bing、Google 搜索过滤。
