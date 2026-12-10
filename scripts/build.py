@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a native Loon .plugin from the upstream Adblock4limbo plugin."""
+# One-time push trigger added to validate the first GitHub Actions run.
 from __future__ import annotations
 import argparse
 import re
