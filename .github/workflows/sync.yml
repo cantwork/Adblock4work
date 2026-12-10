@@ -1,40 +1,57 @@
-name: Sync native Loon plugin
+name: Build native Loon plugin
 
 on:
   workflow_dispatch:
+  # Temporary trigger for validating the conversion pipeline.
+  push:
+    branches: [main]
+    paths:
+      - scripts/build.py
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-adblock4limbo-plugin
+  group: build-adblock4work
   cancel-in-progress: true
 
 jobs:
-  sync:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Fetch upstream native Loon plugin
+
+      - name: Fetch upstream Surge module from GitHub
         run: |
           curl --fail --silent --show-error --location \
-            https://limbopro.com/Adblock4limbo.plugin \
-            --output /tmp/Adblock4limbo.plugin
-          test -s /tmp/Adblock4limbo.plugin
-          grep -q '^\[Script\]' /tmp/Adblock4limbo.plugin
-      - name: Build filtered native plugin
-        run: python scripts/build.py /tmp/Adblock4limbo.plugin Adblock4work.plugin
-      - name: Commit changes
+            https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.sgmodule \
+            --output /tmp/Adblock4limbo.sgmodule
+          test -s /tmp/Adblock4limbo.sgmodule
+
+      - name: Convert to native Loon plugin
+        run: python scripts/build.py /tmp/Adblock4limbo.sgmodule Adblock4work.plugin
+
+      - name: Validate output
+        run: |
+          grep -q '^\[Rewrite\]$' Adblock4work.plugin
+          grep -q '^\[Script\]$' Adblock4work.plugin
+          grep -q '^\[MITM\]$' Adblock4work.plugin
+          ! grep -Eq 'tag=(知道搜索广告|搜索首页广告|搜索结果广告|内容农场\(www\.(bing|google))' Adblock4work.plugin
+
+      - name: Commit generated plugin
         run: |
           if git diff --quiet -- Adblock4work.plugin; then
-            echo "No upstream changes."
+            echo "Generated plugin is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Adblock4work.plugin
-          git commit -m "chore: sync native Loon plugin"
+          git commit -m "chore: build native Loon plugin from upstream"
           git push
