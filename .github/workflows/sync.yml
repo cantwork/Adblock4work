@@ -27,6 +27,11 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Refresh branch before generating
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+
       - name: Fetch upstream Surge module from GitHub
         run: |
           curl --fail --silent --show-error --location \
