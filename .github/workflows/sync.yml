@@ -1,6 +1,9 @@
 name: Sync native Loon plugin
 
 on:
+  push:
+    branches: [main]
+    paths: [scripts/build.py]
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
