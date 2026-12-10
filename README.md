@@ -15,7 +15,7 @@
 
 ## 自动同步
 
-GitHub Actions 每 5 分钟拉取上游原生插件；只有生成文件变化时才提交。也可在 Actions 页面手动运行。
+自动同步暂时暂停：GitHub Actions Runner 请求上游 `https://limbopro.com/Adblock4limbo.plugin` 时收到 HTTP 404。待上游提供 Runner 可访问的原生插件地址后，再恢复定时同步。当前仓库中的插件由用户提供的原始 `.plugin` 文件生成。
 
 ## Attribution
 
