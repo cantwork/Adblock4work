@@ -42,10 +42,14 @@ jobs:
 
       - name: Validate output
         run: |
-          grep -q '^\\[Rewrite\\]$' Adblock4work.plugin
-          grep -q '^\\[Script\\]$' Adblock4work.plugin
-          grep -q '^\\[MITM\\]$' Adblock4work.plugin
-          ! grep -Eq 'tag=(知道搜索广告|搜索首页广告|搜索结果广告|内容农场\\(www\\.(bing|google))' Adblock4work.plugin
+          grep -Fqx '[Rewrite]' Adblock4work.plugin
+          grep -Fqx '[Script]' Adblock4work.plugin
+          grep -Fqx '[MITM]' Adblock4work.plugin
+          ! grep -Fq 'tag=知道搜索广告' Adblock4work.plugin
+          ! grep -Fq 'tag=搜索首页广告' Adblock4work.plugin
+          ! grep -Fq 'tag=搜索结果广告' Adblock4work.plugin
+          ! grep -Fq 'tag=内容农场(www.bing.com)' Adblock4work.plugin
+          ! grep -Fq 'tag=内容农场(www.google.com|com.hk)' Adblock4work.plugin
 
       - name: Commit generated plugin
         run: |
