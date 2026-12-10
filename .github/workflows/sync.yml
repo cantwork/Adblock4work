@@ -2,11 +2,9 @@ name: Build native Loon plugin
 
 on:
   workflow_dispatch:
-  # Temporary trigger for validating the conversion pipeline.
-  push:
-    branches: [main]
-    paths:
-      - scripts/build.py
+  schedule:
+    # Daily at 02:00 Asia/Shanghai (18:00 UTC).
+    - cron: "0 18 * * *"
 
 permissions:
   contents: write
@@ -44,10 +42,10 @@ jobs:
 
       - name: Validate output
         run: |
-          grep -q '^\[Rewrite\]$' Adblock4work.plugin
-          grep -q '^\[Script\]$' Adblock4work.plugin
-          grep -q '^\[MITM\]$' Adblock4work.plugin
-          ! grep -Eq 'tag=(知道搜索广告|搜索首页广告|搜索结果广告|内容农场\(www\.(bing|google))' Adblock4work.plugin
+          grep -q '^\\[Rewrite\\]$' Adblock4work.plugin
+          grep -q '^\\[Script\\]$' Adblock4work.plugin
+          grep -q '^\\[MITM\\]$' Adblock4work.plugin
+          ! grep -Eq 'tag=(知道搜索广告|搜索首页广告|搜索结果广告|内容农场\\(www\\.(bing|google))' Adblock4work.plugin
 
       - name: Commit generated plugin
         run: |
