@@ -48,7 +48,7 @@ def build(source: str) -> str:
                 continue
 
         if section == "[MITM]" and line.startswith("hostname ="):
-            match = re.match(r"^(hostname\\s*=\\s*%APPEND%\\s*)(.*)$", line)
+            match = re.match(r"^(hostname\s*=\s*%APPEND%\s*)(.*)$", line)
             if match:
                 hosts = [item.strip() for item in match.group(2).split(",") if item.strip()]
                 hosts = [host for host in hosts if host not in SEARCH_MITM_HOSTS]
@@ -56,16 +56,16 @@ def build(source: str) -> str:
                 continue
 
         # Remove obsolete, commented-out search-engine redirect examples only.
-        if re.match(r"^#\\s*(www\\.google\\.com 跳转|百度网页跳转至手机网页版本)", line):
+        if re.match(r"^#\s*(www\.google\.com 跳转|百度网页跳转至手机网页版本)", line):
             continue
-        if re.match(r"^#\\s*\\(\\^https\\?:.*www\\.google\\.com", line):
+        if re.match(r"^#\s*\(\^https\?:.*www\.google\.com", line):
             continue
-        if re.match(r"^#\\s*\\^https\\?:.*www\\.baidu\\.com", line):
+        if re.match(r"^#\s*\^https\?:.*www\.baidu\.com", line):
             continue
 
         result.append(line)
 
-    return re.sub(r"\\n{4,}", "\\n\\n\\n", "\\n".join(result)) + "\\n"
+    return re.sub(r"\n{4,}", "\n\n\n", "\n".join(result)) + "\n"
 
 
 def main() -> None:
