@@ -11,8 +11,8 @@ on:
       - "scripts/**"
   workflow_dispatch:
   schedule:
-    # Every hour at minute 7 (GitHub Actions default timezone: UTC).
-    - cron: "7 * * * *"
+    # Every hour at minute 47 (GitHub Actions default timezone: UTC).
+    - cron: "47 * * * *"
 
 permissions:
   contents: write
