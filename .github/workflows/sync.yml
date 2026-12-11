@@ -1,6 +1,14 @@
 name: Build native Loon plugin
 
 on:
+  # Run automatically when the automation itself changes, so setup/build issues
+  # are visible immediately instead of waiting for the next scheduled run.
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync.yml"
+      - "scripts/**"
   workflow_dispatch:
   schedule:
     # Every hour at minute 7 (GitHub Actions default timezone: UTC).
@@ -11,7 +19,7 @@ permissions:
 
 concurrency:
   group: build-adblock4work
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
