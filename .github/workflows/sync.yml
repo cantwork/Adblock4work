@@ -3,8 +3,8 @@ name: Build native Loon plugin
 on:
   workflow_dispatch:
   schedule:
-    # Every hour at minute 0 (GitHub Actions default timezone: UTC).
-    - cron: "0 * * * *"
+    # Every hour at minute 7 (GitHub Actions default timezone: UTC).
+    - cron: "7 * * * *"
 
 permissions:
   contents: write
