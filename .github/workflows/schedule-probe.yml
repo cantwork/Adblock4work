@@ -1,0 +1,17 @@
+name: Schedule trigger probe
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Temporary diagnostic: every hour at minute 37 UTC.
+    - cron: "37 * * * *"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm scheduled trigger
+        run: |
+          echo "Schedule probe started."
+          echo "Event: ${{ github.event_name }}"
+          echo "UTC: $(date -u --iso-8601=seconds)"
