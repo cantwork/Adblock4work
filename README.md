@@ -17,7 +17,7 @@
 
 ## Actions
 
-- 按 GitHub Actions 默认时区 UTC，每小时整点自动同步一次。
+- 按 GitHub Actions 默认时区 UTC，每小时第 7 分钟自动同步一次。
 - 也可以在 GitHub Actions 页面手动触发 `Build native Loon plugin`。
 - 每次运行从上游 GitHub 仓库获取最新的 `Adblock4limbo.sgmodule`，转换并校验 Loon 插件。
 - 仅当生成的 `Adblock4work.plugin` 内容发生变化时，才提交更新。
