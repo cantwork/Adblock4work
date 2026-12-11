@@ -18,6 +18,7 @@
 ## Actions
 
 - 按 GitHub Actions 默认时区 UTC，每小时第 7 分钟自动同步一次。
+- 修改 Workflow 或 `scripts/` 下的构建脚本时，也会自动触发一次构建，便于及时发现自动化配置问题。
 - 也可以在 GitHub Actions 页面手动触发 `Build native Loon plugin`。
 - 每次运行从上游 GitHub 仓库获取最新的 `Adblock4limbo.sgmodule`，转换并校验 Loon 插件。
 - 仅当生成的 `Adblock4work.plugin` 内容发生变化时，才提交更新。
