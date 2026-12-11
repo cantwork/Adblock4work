@@ -3,8 +3,8 @@ name: Build native Loon plugin
 on:
   workflow_dispatch:
   schedule:
-    # Daily at 18:00 Asia/Shanghai (10:00 UTC).
-    - cron: "0 10 * * *"
+    # Every hour at minute 0 (UTC; also on the hour in Beijing time).
+    - cron: "0 * * * *"
 
 permissions:
   contents: write
